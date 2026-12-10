@@ -26,7 +26,7 @@
     "build": "vinext build",
     "start": "vinext start",
     "audit:demo": "tsx cli/audit.ts examples/support-agent.json",
-    "test:unit": "tsx --test tests/*.test.ts",
+    "test:unit": "tsx --test tests/*.test.ts tests/receipt/*.test.mjs",
     "test": "npm run test:unit && npm run build && node --test tests/rendered-html.test.mjs",
     "typecheck": "tsc --noEmit --incremental false",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next"
