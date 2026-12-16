@@ -39,6 +39,27 @@ audit the resulting JSON locally.
 > whose upper bound stayed within the non-inferiority margin, and preserved every
 > item marked `required`.
 
+## Try it on one Codex task — no install
+
+Want to put the usage for **one task** next to the PR that did the work? With
+Node.js 22.13 or newer, clone the repo and run the bundled synthetic example
+(if trying an open pull request, check out its branch first):
+
+```bash
+git clone https://github.com/10HQ/contextration.git
+cd contextration
+node cli/receipt.mjs examples/codex-session.synthetic.jsonl
+```
+
+Replace the example path with one local Codex rollout. The command prints a
+Markdown receipt: input, cached input (already included), output, and the largest
+observed input increase between usage snapshots. It does not scan your sessions,
+upload the log, print prompts or paths, or estimate your bill. Only paste the
+receipt if you choose to. No `npm ci`, API key, or model call is needed.
+
+[Example receipt](docs/examples/codex-receipt.md) · [Supported formats and limits](docs/codex-receipt.md).
+The receipt is an observation, **not** a validated recommendation to remove context.
+
 ## Why ContextRation
 
 Agent traces often contain several context classes at once: system prompts,
